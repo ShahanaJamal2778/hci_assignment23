@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Week 1–4 Solutions – HCI Analysis</title>
+    <style>
+        /* Minimal styling allowed in Lab 01 */
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .solution-box {
+            background-color: #f8f9fa;
+        }
+
+        .source-box {
+            background-color: #e7f3ff;
+        }
+
+        .case-study {
+            background-color: #fdf6e3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Week 1–Week 4 Solutions</h1>
+        <p>HCI Analysis Case Studies with Book References</p>
+    </header>
+
+    <nav aria-label="Primary navigation">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cv.html">CV</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="analysis.html">Interaction Analysis</a></li>
+            <li><a href="norman2klm.html">Norman–GOMS–KLM</a></li>
+            <li><a href="solutions.html" aria-current="page">Week 1–4 Solutions</a></li>
+            <li><a href="practice.html">Practice</a></li>
+            <li><a href="assignment01.html">Lab 01 Rules</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section class="case-study">
+            <h2>WHO PAID? – HCI ANALYSIS</h2>
+            <p class="source-box">
+                <strong>Source:</strong> Human-Computer Interaction (3rd Ed), Alan Dix et al.
+            </p>
+
+            <h3>Problem Context</h3>
+            <p>
+                The “Who Paid?” scenario refers to a shared expense situation where one person pays and the cost must be
+                split among participants.
+            </p>
+
+            <h4>Common Problems Observed:</h4>
+            <ul>
+                <li><strong>Emotional Issues:</strong> Awkwardness when asking for money, forgetting who paid, social
+                    tension.</li>
+                <li><strong>Efficiency:</strong> Time wasted calculating shares.</li>
+            </ul>
+
+            <h3>Norman’s Gulfs in the “Who Paid?” Problem</h3>
+            <p><strong>Reference:</strong> Chapter 3, Section 3.2.2</p>
+
+            <article class="solution-box">
+                <h4>Gulf of Execution</h4>
+                <p>Users want to split money but may not know what actions to take. Translatting intention into action
+                    is difficult if selection is unclear.</p>
+                <p><strong>Design Implication:</strong> Clear “Add Expense” goal at the top reduces the gulf.</p>
+            </article>
+
+            <article class="solution-box">
+                <h4>Gulf of Evaluation</h4>
+                <p>Users find it hard to understand "Who owes whom?" and "How much?" if the system only shows raw
+                    numbers.</p>
+                <p><strong>Design Implication:</strong> Live previews like “You owe Ali Rs 500” reduce the gulf.</p>
+            </article>
+
+            <h3>Cognitive Processes Involved</h3>
+            <p><strong>Reference:</strong> Chapter 1, Sections 1.3 &amp; 1.4</p>
+            <p>
+                <strong>Short-Term Memory Load:</strong> Users must remember totals, payers, and participants.
+                According to Chapter 1, working memory is limited.
+            </p>
+            <p>
+                <strong>Design Principle (Shneiderman):</strong> Reduce Short-Term Memory Load (Section 7.5.1).
+                Applied via auto-split, automatic calculations, and recent contacts lists.
+            </p>
+
+            <h3>Heuristic Evaluation</h3>
+            <ul>
+                <li><strong>Consistency (Shneiderman):</strong> Always use “Add Expense” terminology.</li>
+                <li><strong>Visibility of System Status (Nielsen):</strong> Live balance preview.</li>
+                <li><strong>Match Between System and Real World:</strong> Use the term “Who Paid?” instead of technical
+                    IDs.</li>
+                <li><strong>Recognition Rather Than Recall:</strong> Dropdown list of people instead of typing names.
+                </li>
+            </ul>
+
+            <h3>GOMS &amp; KLM Analysis</h3>
+            <p><strong>Reference:</strong> Chapter 12</p>
+            <p>
+                <strong>Good vs. Bad Flow:</strong> Reducing steps (Selection Rules) reduces the number of operators.
+                Fewer KLM operators (M, P, K) = Lower predicted execution time.
+            </p>
+
+            <h3>Fitts’ Law Application</h3>
+            <p><strong>Reference:</strong> Chapter 1, Section 1.2.5</p>
+            <p><strong>Implication:</strong> Confirm button should be large and frequently used controls should be close
+                together to minimize movement time.</p>
+
+            <h3>Situated Action (Lucy Suchman)</h3>
+            <p><strong>Reference:</strong> Chapter 13</p>
+            <p>Expense splitting is socially situated. Interfaces should allow flexibility for cultural and social
+                contexts.</p>
+        </section>
+
+        <hr>
+
+        <section class="case-study">
+            <h2>TOGGLE SWITCH – HCI ANALYSIS</h2>
+            <p class="source-box">
+                <strong>Source:</strong> Human-Computer Interaction (3rd Ed), Alan Dix et al.
+            </p>
+
+            <h3>Problem Context</h3>
+            <p>Commonly used for binary states (Wifi, Dark Mode). Problems arise when state is unclear or labels are
+                ambiguous.</p>
+
+            <h3>Theoretical Application</h3>
+            <ul>
+                <li><strong>Norman’s Model:</strong> Execution (specify action → click) and Evaluation (perceive change
+                    → evaluate outcome).</li>
+                <li><strong>Short-Term Memory:</strong> State must be visible, not hidden, to support <em>Recognition
+                        rather than recall</em> (Chapter 7).</li>
+                <li><strong>Feedback (Shneiderman):</strong> Color change + state text after click.</li>
+                <li><strong>KLM:</strong> Simple sequence (M, P, K). Avoid unnecessary confirmation dialogs to keep
+                    execution time low.</li>
+                <li><strong>Fitts’ Law:</strong> The switch must be a target large enough to minimize errors and
+                    movement time.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <section class="case-study">
+            <h2>AUTOMATIC SYRINGE – HCI ANALYSIS</h2>
+            <p class="source-box">
+                <strong>Source:</strong> Human-Computer Interaction (3rd Ed), Alan Dix et al.
+            </p>
+
+            <h3>Context &amp; Safety</h3>
+            <p>In medical contexts, errors can have serious consequences. Interaction must be robust.</p>
+
+            <h3>Key Analysis Points</h3>
+            <ul>
+                <li><strong>Gulfs (Chapter 3):</strong> Clear dosage display and distinct button labeling (Start vs.
+                    Reset) are critical for reducing execution and evaluation gulfs.</li>
+                <li><strong>Cognitive Load under Stress (Chapter 1):</strong> Stress affects memory and attention.
+                    Solutions include preset dosage options and large displays.</li>
+                <li><strong>Error Prevention (Shneiderman):</strong> Prevent entering dosages beyond safe ranges.</li>
+                <li><strong>KLM &amp; GOMS:</strong> Simplified preset buttons reduce operator count (K) compared to
+                    manual numeric entry, increasing safety.</li>
+                <li><strong>Fitts’ Law:</strong> Critical buttons must be large, well-spaced, and physically separated
+                    to avoid accidental activation.</li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+</body>
+
+</html>

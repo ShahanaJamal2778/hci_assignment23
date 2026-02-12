@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 01 – Practice Exam Q/A</title>
+    <style>
+        /* Minimal styling allowed in Lab 01 */
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .question-box {
+            background-color: #e7f3ff;
+        }
+
+        .answer-box {
+            background-color: #e9f7ef;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Lab Exam Practice</h1>
+        <p>Semantic HTML, Accessibility, and Cognitive Models (Dix et al.)</p>
+    </header>
+
+    <nav aria-label="Primary navigation">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="cv.html">CV</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="analysis.html">Interaction Analysis</a></li>
+            <li><a href="norman2klm.html">Norman–GOMS–KLM</a></li>
+            <li><a href="solutions.html">Week 1–4 Solutions</a></li>
+            <li><a href="practice.html" aria-current="page">Practice</a></li>
+            <li><a href="assignment01.html">Lab 01 Rules</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Part A: Identify Mistake + Fix</h2>
+
+            <article class="question-box">
+                <h3>1. Navigation Link Directly Inside &lt;ul&gt;</h3>
+                <p><strong>Mistake:</strong> A link (<code>&lt;a&gt;</code>) is placed directly inside
+                    <code>&lt;ul&gt;</code> instead of inside an <code>&lt;li&gt;</code>.
+                </p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML:</strong></p>
+                    <pre><code>&lt;nav aria-label="Primary navigation"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="cv.html"&gt;CV&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+                    <p><em>Navigation must follow: nav → ul → li → a</em></p>
+                </div>
+            </article>
+
+            <article class="question-box">
+                <h3>2. Form Label Not Associated With Control</h3>
+                <p><strong>Mistake:</strong> The <code>for</code> attribute of <code>&lt;label&gt;</code> does not
+                    match the <code>id</code> of the <code>&lt;textarea&gt;</code>.</p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML:</strong></p>
+                    <pre><code>&lt;label for="message"&gt;Message&lt;/label&gt;
+&lt;textarea id="message" name="message"&gt;&lt;/textarea&gt;</code></pre>
+                    <p><em>for value must equal id value exactly.</em></p>
+                </div>
+            </article>
+
+            <article class="question-box">
+                <h3>3. Incorrect Heading Hierarchy (Skipped Level)</h3>
+                <p><strong>Mistake:</strong> The heading hierarchy skips from <code>&lt;h1&gt;</code> to
+                    <code>&lt;h3&gt;</code> without using <code>&lt;h2&gt;</code>.
+                </p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML:</strong></p>
+                    <pre><code>&lt;h1&gt;Interaction Analysis&lt;/h1&gt;
+&lt;h2&gt;Norman vs GOMS&lt;/h2&gt;</code></pre>
+                    <p><em>Never skip heading levels.</em></p>
+                </div>
+            </article>
+
+            <article class="question-box">
+                <h3>4. Table Missing Caption and Header Cells</h3>
+                <p><strong>Mistake:</strong> The table uses only <code>&lt;td&gt;</code> and has no
+                    <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, or <code>&lt;th&gt;</code> elements.
+                </p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML:</strong></p>
+                    <pre><code>&lt;table border="1"&gt;
+  &lt;caption&gt;Models and what they predict&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Model&lt;/th&gt;
+      &lt;th scope="col"&gt;Predicts&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope="row"&gt;KLM&lt;/th&gt;
+      &lt;td&gt;Execution time&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+                    <p><em>Tables are only for comparison data. Must include caption. Must use th with proper
+                            scope.</em></p>
+                </div>
+            </article>
+
+            <article class="question-box">
+                <h3>5. aria-current Used Incorrectly (Multiple Active Pages)</h3>
+                <p><strong>Mistake:</strong> More than one navigation link is marked with
+                    <code>aria-current="page"</code>.
+                </p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML (Example: CV page active):</strong></p>
+                    <pre><code>&lt;nav aria-label="Primary navigation"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="cv.html" aria-current="page"&gt;CV&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="contact.html"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+                    <p><em>Only ONE link per page may have aria-current="page".</em></p>
+                </div>
+            </article>
+
+            <article class="question-box">
+                <h3>6. Missing Alt Text for Informative Image</h3>
+                <p><strong>Mistake:</strong> An <code>&lt;img&gt;</code> tag is missing its <code>alt</code>
+                    attribute, making it inaccessible to screen readers.</p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML:</strong></p>
+                    <pre><code>&lt;img src="norman.jpg" alt="Portrait of Don Norman, author of The Design of Everyday Things"&gt;</code></pre>
+                    <p><em>Every image must have an alt attribute. Informative images need descriptive text.</em></p>
+                </div>
+            </article>
+
+            <article class="question-box">
+                <h3>7. Table Used for Page Layout</h3>
+                <p><strong>Mistake:</strong> Using a <code>&lt;table&gt;</code> to position sidebar and content
+                    instead of using CSS or semantic sections.</p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML:</strong></p>
+                    <pre><code>&lt;main&gt;
+  &lt;nav&gt; Sidebar &lt;/nav&gt;
+  &lt;section&gt; Main Content &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+                    <p><em>Tables are ONLY for tabular data, never for layout in modern HTML.</em></p>
+                </div>
+            </article>
+
+            <article class="question-box">
+                <h3>8. Table Headers Missing Scope</h3>
+                <p><strong>Mistake:</strong> <code>&lt;th&gt;</code> elements are used without the <code>scope</code>
+                    attribute, making complex tables hard for screen readers to navigate.</p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML:</strong></p>
+                    <pre><code>&lt;th scope="col"&gt;Model Name&lt;/th&gt;
+&lt;th scope="row"&gt;Norman’s Model&lt;/th&gt;</code></pre>
+                    <p><em>Use scope="col" for column headers and scope="row" for row headers.</em></p>
+                </div>
+            </article>
+
+            <article class="question-box">
+                <h3>9. Generic Link Text ("Click Here")</h3>
+                <p><strong>Mistake:</strong> Link text that doesn't describe the destination independent of context.
+                </p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML:</strong></p>
+                    <pre><code>&lt;p&gt;Learn more about &lt;a href="norman2klm.html"&gt;cognitive models including GOMS and KLM&lt;/a&gt;.&lt;/p&gt;</code></pre>
+                    <p><em>Link text should be descriptive enough to make sense when read out of context.</em></p>
+                </div>
+            </article>
+
+            <article class="question-box">
+                <h3>10. Form Controls Missing Fieldset and Legend</h3>
+                <p><strong>Mistake:</strong> A long form with multiple related sections (e.g. personal info, shipping
+                    info) that does not group related fields.</p>
+                <div class="answer-box">
+                    <p><strong>Correct HTML:</strong></p>
+                    <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Contact Information&lt;/legend&gt;
+  &lt;label for="name"&gt;Name&lt;/label&gt;
+  &lt;input id="name" type="text"&gt;
+&lt;/fieldset&gt;</code></pre>
+                    <p><em>Use fieldset to group related controls and legend to provide a title for the group.</em>
+                    </p>
+                </div>
+            </article>
+        </section>
+
+        <section>
+            <h2>Part B: True / False</h2>
+            <table border="1">
+                <caption>True/False Practice Questions and Explanations</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Statement</th>
+                        <th scope="col">Result</th>
+                        <th scope="col">Explanation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Every link inside a &lt;ul&gt; must be placed inside an &lt;li&gt;.</th>
+                        <td><strong>True</strong></td>
+                        <td>Because <code>&lt;ul&gt;</code> can only contain <code>&lt;li&gt;</code> elements directly
+                            according to HTML standards.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">A page may have multiple &lt;h1&gt; headings to make text larger.</th>
+                        <td><strong>False</strong></td>
+                        <td>A page should generally have one main <code>&lt;h1&gt;</code> representing the primary
+                            heading. Multiple <code>&lt;h1&gt;</code> elements are allowed in HTML5, but they should
+                            represent separate sections — not just be used to make text larger. Headings are for
+                            structure, not styling.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">aria-current="page" should be used on the active navigation item.</th>
+                        <td><strong>True</strong></td>
+                        <td>To indicate the current page for screen readers and assistive technologies.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">A form is accessible even if it has no &lt;label&gt; elements.</th>
+                        <td><strong>False</strong></td>
+                        <td>A form is not fully accessible if it has no <code>&lt;label&gt;</code> elements. Labels are
+                            important for screen readers and usability because they associate text descriptions with
+                            form inputs.</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">KLM (Keystroke-Level Model) predicts execution time for expert, error-free
+                            performance.</th>
+                        <td><strong>True</strong></td>
+                        <td>It does not account for mistakes or learning time.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Part C: Short Answer</h2>
+            <h3>Difference between a semantic element (e.g., &lt;nav&gt;) and a generic element (e.g., &lt;div&gt;):
+            </h3>
+            <p>
+                A <strong>semantic element</strong> clearly describes its meaning and role in the document. For example,
+                <code>&lt;nav&gt;</code> represents navigation links and tells browsers, developers, and assistive
+                technologies that this section is for navigation.
+            </p>
+            <p>
+                A <strong>generic element</strong> like <code>&lt;div&gt;</code> has no specific meaning. It is used
+                mainly for grouping content for styling or layout purposes. It does not provide structural or
+                accessibility information by itself.
+            </p>
+            <p>
+                <strong>In short:</strong> Semantic elements provide meaning and structure. Generic elements provide
+                grouping without meaning.
+            </p>
+
+            <h3>Why does KLM not model high-level planning and interpretation?</h3>
+            <p>
+                KLM (Keystroke-Level Model) models only the <strong>execution phase</strong> of interaction (motor
+                actions and simple mental preparation), assuming the user is already an expert and has already chosen a
+                method. It does not account for high-level planning, learning time, or interpretation of feedback.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="index.html">Back to Home</a></p>
+    </footer>
+
+</body>
+
+</html>
